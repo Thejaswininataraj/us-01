@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A little surprise made just for you.">
+    <meta property="og:title" content="Just For You ♡">
+    <meta property="og:description" content="Someone has a little surprise for you.">
+    <title>Just For You ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="hearts"></div>
+   <audio id="welcomeSong" loop preload="auto">
+    <source src="music/welcome.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="loveSong" loop preload="auto">
+    <source src="music/love.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" onclick="toggleMusic()">
+    🎵
+</button>
+
+    <!-- Welcome Screen -->
+    <section id="welcome" class="screen active">
+
+        <div class="card">
+            <div class="tag">EXCLUSIVELY FOR MY HUBBY 💜</div>
+
+            <div class="love-photo">
+
+    <svg class="heart-photo" viewBox="0 0 300 280">
+        <defs>
+            <clipPath id="heartClip">
+                <path d="M150 270
+                    C120 240 10 165 10 85
+                    C10 5 105 -15 150 55
+                    C195 -15 290 5 290 85
+                    C290 165 180 240 150 270 Z"/>
+            </clipPath>
+        </defs>
+
+        <image href="photos/us.jpeg"
+               width="300"
+               height="280"
+               preserveAspectRatio="xMidYMid slice"
+               clip-path="url(#heartClip)"/>
+
+        <path d="M150 270
+            C120 240 10 165 10 85
+            C10 5 105 -15 150 55
+            C195 -15 290 5 290 85
+            C290 165 180 240 150 270 Z"
+            fill="none"
+            stroke="#ffb5e0"
+            stroke-width="6"/>
+    </svg>
+
+    <span class="sparkle s1">✨</span>
+    <span class="sparkle s2">💖</span>
+    <span class="sparkle s3">✨</span>
+    <span class="sparkle s4">💜</span>
+    <span class="sparkle s5">🌟</span>
+    <span class="sparkle s6">💕</span>
+    <span class="sparkle s7">✨</span>
+    <span class="sparkle s8">💗</span>
+    <span class="sparkle s9">✨</span>
+    <span class="sparkle s10">💋</span>
+
+</div>
+
+            <h1>Hiiii, My Handsome Husband! 🙈</h1>
+
+            <p>
+                Someone who loves you infinitely
+                has made something special just for you!
+                🥺💗
+            </p>
+
+            <p>
+                Made with lots of code, unlimited kisses
+                and endless love! 💋♾️
+            </p>
+
+            <button onclick="showScreen('envelope')">
+                🎁 Unlock Your Surprise
+            </button>
+
+            <div class="footer">
+                From your crazy little Wifey 💜
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Envelope Screen -->
+    <section id="envelope" class="screen">
+
+        <div class="card">
+
+            <div class="sticker">🥺💌</div>
+
+            <h1>A Little Piece of My Heart</h1>
+
+            <p>
+                My dear PAAPA, something is waiting
+                inside this envelope for you! 🙈💕
+            </p>
+
+            <div class="envelope" id="loveEnvelope"
+                 role="button" tabindex="0"
+                 aria-label="Open love letter"
+                 onclick="openLetter()"
+                 onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLetter(); }">
+
+                <div class="paper">For my Hubby 💜</div>
+                <div class="envelope-front"></div>
+                <div class="flap"></div>
+                <div class="seal">💗</div>
+
+            </div>
+
+            <button onclick="openLetter()">
+                Open My Heart 💌
+            </button>
+
+            <div class="footer">
+                Handle with love and lots of kisses 💋
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Love Letter Screen -->
+    <section id="letter" class="screen">
+
+        <div class="card letter-card">
+
+            <div class="sticker">🧸💞🧸</div>
+
+            <h1>To My Favourite Human 💜</h1>
+
+            <div id="letterText"></div>
+
+            <div class="signature">
+                Forever yours,<br>
+                Your Wifey, Gini 💋
+            </div>
+
+            <button onclick="sendKisses()">
+                💋 Send Me Kisses
+            </button>
+
+            <button onclick="sendHugs()">
+                🫂 I Need a Hug
+            </button>
+
+            <p id="loveMessage"></p>
+            <!-- Romantic animated sticker popup -->
+
+<div id="lovePopup" class="love-popup">
+
+    <div class="popup-card">
+
+        <div class="popup-hearts">💗 💜 💗</div>
+
+        <img id="popupSticker" src="stickers/hug.gif"
+             alt="A little love from Wifey">
+
+        <h2 id="popupTitle"></h2>
+
+        <p id="popupMessage"></p>
+
+        <button onclick="closeLovePopup()">
+            Awww, I Love You Wifey! 😘
+        </button>
+
+    </div>
+
+</div>
+
+            <div id="finalSurprise" hidden>
+
+    <div class="forever-title">
+        One Last Thing, My Love... 🥺💜
+    </div>
+
+    <div class="forever-frame">
+
+        <img src="photos/forever.jpeg"
+             alt="Our beautiful memory"
+             class="forever-photo">
+
+        <span class="forever-sparkle fs1">✨</span>
+        <span class="forever-sparkle fs2">💖</span>
+        <span class="forever-sparkle fs3">💜</span>
+        <span class="forever-sparkle fs4">✨</span>
+        <span class="forever-sparkle fs5">💋</span>
+        <span class="forever-sparkle fs6">💕</span>
+
+    </div>
+
+    <div class="final-message">
+        In every lifetime,<br>
+        In every universe,<br>
+        In every version of my life,<br><br>
+
+        I would still choose YOU. 💍♾️
+    </div>
+
+    <p>
+        My husband, my happiness, my home,
+        my today and all my tomorrows. 🥹🫂
+    </p>
+
+    <div class="forever-names">
+        Bharath ♡ Gini
+    </div>
+
+    <p>Forever isn't enough with you! 💋💜</p>
+
+    <button onclick="celebrateLove()">
+        I Love You Forever 💍
+    </button>
+
+</div>
+
+            <button class="secondary" onclick="restart()">
+                Experience It Again 💕
+            </button>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
